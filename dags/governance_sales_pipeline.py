@@ -9,7 +9,7 @@ default_args = {
 }
 
 def process_pipeline():
-   print("Running governed retail sales pipeline")
+   print("Running governed retail sales pipeline from different branch")
 
 with DAG(
    dag_id="governance_sales_pipeline",

@@ -1,0 +1,32 @@
+name: Astro CI/CD Pipeline
+
+on:
+ push:
+   branches:
+     - develop
+
+jobs:
+
+ deploy:
+   runs-on: ubuntu-latest
+
+   steps:
+
+     - name: Checkout Source Code
+       uses: actions/checkout@v4
+
+     - name: Install Astro CLI
+       run: |
+         curl -sSL install.astronomer.io | sudo bash
+
+     - name: Verify Astro CLI
+       run: astro version
+
+     - name: Authenticate Astro
+       run: astro auth login ${{ secrets.ASTRO_API_TOKEN }}
+
+     - name: Validate DAGs
+       run: astro dev parse
+
+     - name: Deploy to Astro
+       run: astro deploy
